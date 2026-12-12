@@ -1,0 +1,3 @@
+# Original photos stay local; the site uses the cut-outs in images/
+Screenshot*.png
+.claude/

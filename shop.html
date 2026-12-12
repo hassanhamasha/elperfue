@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتجر — El Perfue | Shop</title>
+  <meta name="description" content="تسوّق أكثر من 120 عطر مستوحى من أشهر الماركات العالمية. 50 مل بـ 12 دينار، 100 مل بـ 18 دينار. إربد، الأردن." />
+  <meta name="theme-color" content="#16120f" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
+</head>
+<body data-page="shop">
+  <header class="header" id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1 data-i18n="shop.title"></h1>
+        <p data-i18n="shop.sub" id="shopSub"></p>
+        <a href="#catalog" class="btn btn--gold btn--lg" data-i18n="shop.cta"></a>
+      </div>
+      <div class="page-head__art" id="headArt"></div>
+    </section>
+
+    <div class="filters" id="catalog">
+      <div class="container">
+        <div class="filters__row">
+          <div class="seg" id="genderSeg">
+            <button type="button" data-g="" data-i18n="shop.all"></button>
+            <button type="button" data-g="m" data-i18n="shop.him"></button>
+            <button type="button" data-g="f" data-i18n="shop.her"></button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="q" data-i18n-ph="shop.search" autocomplete="off" />
+          </label>
+        </div>
+        <div class="chips" id="famChips"></div>
+      </div>
+    </div>
+
+    <section class="container" style="padding-bottom:120px">
+      <div class="shop-meta"><span id="count"></span></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p data-i18n="shop.none"></p>
+        <a class="btn btn--dark wa-ask" href="#" target="_blank" rel="noopener" data-i18n="shop.ask"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/config.js?v=11"></script>
+  <script src="js/products.js?v=11"></script>
+  <script src="js/looks.js?v=11"></script>
+  <script src="js/i18n.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
+  <script src="js/shop.js?v=11"></script>
+</body>
+</html>

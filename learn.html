@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل العطور — El Perfue | Perfume guide</title>
+  <meta name="description" content="تعرّف على النوتات العطرية، الزيوت والمكونات، عائلات العطور، وكيف تخلي عطرك يدوم أطول. دليل El Perfue." />
+  <meta name="theme-color" content="#16120f" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
+</head>
+<body data-page="learn">
+  <header class="header" id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1 data-i18n="lp.title"></h1>
+        <p data-i18n="lp.sub"></p>
+        <a href="index.html#finder" class="btn btn--gold btn--lg" data-i18n="lp.cta"></a>
+      </div>
+      <div class="page-head__art" id="headArt"></div>
+    </section>
+
+    <div class="filters">
+      <div class="container"><nav class="toc" id="toc"></nav></div>
+    </div>
+
+    <section class="section" id="pyramid">
+      <div class="container">
+        <div class="head reveal"><h2 data-x="pyrTitle"></h2><p data-x="pyrSub"></p></div>
+        <div class="arc reveal" data-d="1" id="arc">
+          <div class="arc__tabs" id="arcTabs" role="tablist"></div>
+          <div class="arc__body">
+            <div class="arc__chart">
+              <svg id="arcSvg" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="arc__scrub" id="arcScrub"></div>
+              <div class="arc__dots" id="arcDots"></div>
+              <div class="arc__axis" id="arcAxis"></div>
+            </div>
+            <div class="arc__info" id="arcInfo" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="strength">
+      <div class="container">
+        <div class="head reveal"><h2 data-x="concTitle"></h2><p data-x="concSub"></p></div>
+        <div class="conc reveal" id="conc"></div>
+      </div>
+    </section>
+
+    <section class="section" id="families">
+      <div class="container">
+        <div class="head reveal"><h2 data-x="famTitle"></h2><p data-x="famSub"></p></div>
+        <div class="fams" id="fams"></div>
+      </div>
+    </section>
+
+    <section class="section section--sand" id="ingredients">
+      <div class="container">
+        <div class="head reveal"><h2 data-x="ingTitle"></h2><p data-x="ingSub"></p></div>
+        <div class="seg ingr-filter reveal" id="ingFilter"></div>
+        <div class="ingrs" id="ingrs"></div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="tips">
+      <div class="container">
+        <div class="head reveal"><h2 data-x="tipTitle"></h2><p data-x="tipSub"></p></div>
+        <div class="tips reveal" id="tipList"></div>
+        <div class="head reveal" style="margin-top:72px"><h2 data-x="chTitle"></h2><p data-x="chSub"></p></div>
+        <div class="tips reveal" id="chooseList"></div>
+        <div class="reveal" style="margin-top:36px"><a href="index.html#finder" class="btn btn--gold btn--lg" data-i18n="lp.cta"></a></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="head head--center reveal"><h2 data-x="faqTitle"></h2></div>
+        <div class="faq reveal" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/config.js?v=11"></script>
+  <script src="js/products.js?v=11"></script>
+  <script src="js/looks.js?v=11"></script>
+  <script src="js/i18n.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
+  <script src="js/learn.js?v=11"></script>
+</body>
+</html>
