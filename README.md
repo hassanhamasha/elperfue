@@ -2,6 +2,13 @@
 
 A static site (HTML + CSS + a little JavaScript). No build step. It can be uploaded to any host.
 
+## Live site
+
+https://hassanhamasha.github.io/elperfue/ (GitHub Pages, repo `hassanhamasha/elperfue`)
+
+To publish a change: bump `?v=` in the 4 HTML files, then run in this folder
+`git add -A`, `git commit -m "what changed"`, `git push`. The site updates in about a minute.
+
 ## Pages
 | File | What it is |
 |---|---|
