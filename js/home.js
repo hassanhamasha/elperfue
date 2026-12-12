@@ -14,7 +14,8 @@
   /* ---------------- HERO SCENE ----------------
      Real bottle photo in two layers (body + wooden cap). The cap lifts off,
      revealing a metal pump; each press fires a mist plume sideways from the
-     nozzle, like a real atomizer. Driven by scroll, and auto-plays on load. */
+     nozzle, like a real atomizer. Plays on its own loop (not tied to scroll);
+     tapping the bottle sprays again. */
   const hero = document.getElementById("hero");
   const sticky = hero.querySelector(".hero__sticky");
   const bottleWrap = document.getElementById("heroBottle");
@@ -29,7 +30,6 @@
   notesEl.className = "hero__notes";
 
   let notes = [], noteLvl = [];
-  let progress = 0;
   let capEl, pumpEl, actEl, nozzleEl;
 
   // frame of the cut-out images: 307 x 596; nozzle sits on the actuator's side
@@ -75,11 +75,10 @@
   // spray goes toward the middle of the screen: left in English, right in Arabic
   const sprayDir = () => (document.documentElement.dir === "rtl" ? 1 : -1);
 
-  /* --- cap state: max of scroll-driven and auto-play intro --- */
+  /* --- cap state, driven by the loop below --- */
   let introCap = 0, capT = 0;
   function applyScene() {
-    const scrollCap = ease(clamp((progress - 0.04) / 0.2));
-    capT = Math.max(scrollCap, introCap);
+    capT = introCap;
     const out = -sprayDir(); // the cap moves away from the spray
     if (capEl) {
       capEl.style.transform = `translate(${out * 40 * capT}%, ${-17 * capT}%) rotate(${out * 26 * capT}deg)`;
@@ -99,8 +98,9 @@
   })();
 
   function resize() {
-    DPR = Math.min(2, devicePixelRatio || 1);
-    W = canvas.clientWidth; H = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (w === W && h === H && dpr === DPR) return;   // ignore no-op resizes (phone address bar)
+    DPR = dpr; W = w; H = h;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (!dust.length) for (let i = 0; i < 40; i++) dust.push(newDust(true));
@@ -142,26 +142,25 @@
     }
   }
 
+  let lastFrame = 0;
   function tick(now) {
     if (!running) return;
+    const f = lastFrame ? Math.min(3, (now - lastFrame) / 16.67) : 1;
+    lastFrame = now;
     ctx.clearRect(0, 0, W, H);
 
     // ambient gold dust
     for (const d of dust) {
-      d.x += d.vx; d.y += d.vy; d.tw += 0.03;
+      d.x += d.vx * f; d.y += d.vy * f; d.tw += 0.03 * f;
       if (d.y < -10) Object.assign(d, newDust(false));
       ctx.globalAlpha = d.a * (0.6 + 0.4 * Math.sin(d.tw));
       ctx.fillStyle = "#e7cfa8";
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
     }
 
-    // auto-play intro (cap off, a few sprays, cap back) while sitting at the top
-    runIntro(now);
-
-    // scroll phase: keep spraying while the visitor scrolls through the scene
-    const scrollSpray = progress > 0.22 && progress < 0.97;
-    if (scrollSpray && capT > 0.9 && now - lastPump > 1500) pump();
-    if (now < burstUntil) emitJet(9);
+    // loop: cap off, a few sprays, cap back on
+    runLoop(now);
+    if (now < burstUntil) emitJet(Math.round(9 * f));
 
     ctx.globalCompositeOperation = "lighter";
     // nozzle flash: short bright jet right at the nozzle
@@ -175,16 +174,17 @@
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.moveTo(0, -1); ctx.lineTo(len, -26 * k); ctx.lineTo(len, 18 * k); ctx.lineTo(0, 1); ctx.fill();
       ctx.restore();
-      flash *= 0.8;
+      flash *= Math.pow(0.8, f);
     }
 
     particles = particles.filter(q => q.life < q.max);
     for (const q of particles) {
-      q.life++;
-      q.vx *= q.drag; q.vy = q.vy * q.drag + q.lift;
-      q.sway += 0.05;
-      q.x += q.vx + (q.drop ? 0 : Math.sin(q.sway) * 0.15);
-      q.y += q.vy;
+      q.life += f;
+      const dr = Math.pow(q.drag, f);
+      q.vx *= dr; q.vy = q.vy * dr + q.lift * f;
+      q.sway += 0.05 * f;
+      q.x += (q.vx + (q.drop ? 0 : Math.sin(q.sway) * 0.15)) * f;
+      q.y += q.vy * f;
       const t = q.life / q.max;
       if (q.drop) {
         ctx.globalAlpha = 0.7 * (1 - t);
@@ -199,19 +199,19 @@
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
 
-    updateNotes(now, scrollSpray || introHold);
+    updateNotes(now, introHold, f);
     requestAnimationFrame(tick);
   }
 
   /* --- floating scent notes ride the plume --- */
-  function updateNotes(now, active) {
+  function updateNotes(now, active, f) {
     if (!notes.length || !nozzleEl) return;
     if (!active || capT < 0.85) sprayStart = 0;
     const o = nozzle(), d = sprayDir(), k = Math.max(0.6, scale());
     const narrow = innerWidth < 760;
     notes.forEach((n, i) => {
       const on = active && sprayStart && now - sprayStart > 250 + i * 230;
-      noteLvl[i] += ((on ? 1 : 0) - noteLvl[i]) * 0.06;
+      noteLvl[i] += ((on ? 1 : 0) - noteLvl[i]) * (1 - Math.pow(0.94, f));
       const [dx, dy] = NOTE_POS[i];
       const reach = narrow ? 0.62 : 1;
       const lv = noteLvl[i];
@@ -223,46 +223,38 @@
     });
   }
 
-  /* --- auto-play: lift cap, spray, put cap back; repeats while idle at the top --- */
-  let introStart = 0, introHold = false;
-  const INTRO = { lift: 700, hold: 3600, drop: 700, rest: 6500 };
-  function runIntro(now) {
-    if (progress > 0.03) { introCap += (0 - introCap) * 0.2; introHold = false; introStart = 0; applyScene(); return; }
-    if (!introStart) introStart = now + 900;
-    const t = now - introStart;
-    const cycle = INTRO.lift + INTRO.hold + INTRO.drop + INTRO.rest;
-    const c = ((t % cycle) + cycle) % cycle;
+  /* --- the loop: lift cap, spray a few times, put cap back, rest, repeat --- */
+  let loopStart = 0, introHold = false;
+  const LOOP = { lift: 700, hold: 3800, drop: 700, rest: 2600 };
+  const CYCLE = LOOP.lift + LOOP.hold + LOOP.drop + LOOP.rest;
+  function runLoop(now) {
+    if (!loopStart) loopStart = now + 700;
+    const t = now - loopStart;
+    const c = ((t % CYCLE) + CYCLE) % CYCLE;
     let v = 0;
     if (t < 0) v = 0;
-    else if (c < INTRO.lift) v = ease(c / INTRO.lift);
-    else if (c < INTRO.lift + INTRO.hold) v = 1;
-    else if (c < INTRO.lift + INTRO.hold + INTRO.drop) v = 1 - ease((c - INTRO.lift - INTRO.hold) / INTRO.drop);
-    introHold = t >= 0 && c > INTRO.lift && c < INTRO.lift + INTRO.hold - 600;
+    else if (c < LOOP.lift) v = ease(c / LOOP.lift);
+    else if (c < LOOP.lift + LOOP.hold) v = 1;
+    else if (c < LOOP.lift + LOOP.hold + LOOP.drop) v = 1 - ease((c - LOOP.lift - LOOP.hold) / LOOP.drop);
+    introHold = t >= 0 && c > LOOP.lift && c < LOOP.lift + LOOP.hold - 600;
     if (introHold && now - lastPump > 1250) pump();
     introCap = v;
     applyScene();
   }
 
-  function onScroll() {
-    const r = hero.getBoundingClientRect();
-    const total = hero.offsetHeight - innerHeight;
-    progress = total > 0 ? clamp(-r.top / total) : 0;
-    applyScene();
-  }
-
   if (!reduced) {
-    addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
-    addEventListener("resize", () => { resize(); onScroll(); });
+    addEventListener("resize", resize);
+    // only animate while the hero is on screen
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !running) { running = true; requestAnimationFrame(tick); }
+      if (e.isIntersecting && !running) { running = true; lastFrame = 0; requestAnimationFrame(tick); }
       else if (!e.isIntersecting) running = false;
     }).observe(hero);
-    // tap the bottle: open it, or spray if it's already open
+    // tap the bottle: spray if it's open, otherwise open it now
     bottleWrap.addEventListener("click", () => {
       if (capT > 0.85) pump();
-      else { introStart = performance.now() - 1; lastPump = 0; }
+      else { loopStart = performance.now() - 1; lastPump = 0; }
     });
-    requestAnimationFrame(() => { resize(); onScroll(); });
+    requestAnimationFrame(resize);
   }
 
   /* ---------------- GENDER TILES + FEATURED ---------------- */

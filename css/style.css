@@ -142,9 +142,9 @@ html[lang="ar"] .lang-btn { font-family: var(--f-en); }
 /* =========================================================
    HOME HERO (scroll scene)
    ========================================================= */
-.hero { position: relative; height: 230vh; background: var(--ink); color: var(--cream); }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--ink); color: var(--cream); }
 .hero__sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  position: relative; height: 100%; overflow: hidden;
   background:
     radial-gradient(60% 55% at 72% 55%, rgba(198, 154, 98, 0.28), transparent 70%),
     radial-gradient(40% 40% at 15% 90%, rgba(110, 63, 34, 0.35), transparent 70%),
@@ -764,7 +764,6 @@ html[dir="rtl"] .footer__tag { text-align: right; }
   .menu-btn { display: block; }
   .logo { font-size: 1.35rem; }
 
-  .hero { height: 200vh; }
   .hero__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 0; padding-top: calc(var(--header-h) + 24px); text-align: center; }
   .hero__copy { margin-inline: auto; }
   .hero__copy p { margin-inline: auto; }
@@ -772,7 +771,9 @@ html[dir="rtl"] .footer__tag { text-align: right; }
   .hero__stage { height: auto; min-height: 0; }
   .hero__bottle { height: min(46vh, 400px); top: 54%; }
   .hero__halo, .hero__ring { top: 50%; }
-  .hero__note { font-size: 0.8rem; padding: 6px 12px; }
+  .hero__note { font-size: 0.8rem; padding: 6px 12px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(30, 24, 19, 0.78); }
+  .hero__grain { display: none; }
+  .hero__ring::after { animation: none; }
 
   .gtiles { grid-template-columns: 1fr; }
   .gtile { min-height: 240px; padding: 26px; }
@@ -809,6 +810,5 @@ html[dir="rtl"] .footer__tag { text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-  .hero { height: 100vh; }
   .reveal { opacity: 1; transform: none; }
 }
